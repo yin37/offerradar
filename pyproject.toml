@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "offerradar"
+version = "0.1.0"
+description = "AI 实习/校招雷达：在 jobradar 数据上做画像匹配、截止提醒与批量投递队列"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "yin37" }]
+keywords = ["jobs", "internship", "campus-recruiting", "jobradar", "cli"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+offerradar = "offerradar.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["offerradar*"]

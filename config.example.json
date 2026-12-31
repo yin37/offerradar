@@ -1,0 +1,18 @@
+{
+  "jobradar_exe": "jobradar",
+  "jobradar_home": "",
+  "smtp": {
+    "host": "smtp.example.com",
+    "port": 587,
+    "user": "you@example.com",
+    "password": "SMTP_PASSWORD_PLACEHOLDER",
+    "from": "you@example.com",
+    "to": "",
+    "use_tls": true
+  },
+  "apply": {
+    "daily_limit": 20,
+    "sleep_seconds": 3,
+    "adapters": {}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "张三",
+  "school": "某大学",
+  "major": "地理信息科学",
+  "degree": "本科",
+  "grad_year": 2028,
+  "cities": ["广州", "深圳"],
+  "types": ["intern", "campus"],
+  "skills": ["Python", "GIS", "遥感", "数据分析"],
+  "search_keywords": ["开发", "数据", "算法", "软件", "前端", "Python", "GIS", "遥感"],
+  "avoid_keywords": ["销售", "房产", "保险"],
+  "min_score": 40,
+  "limit": 200,
+  "remind_days": 14,
+  "resume": "",
+  "email": "",
+  "phone": "",
+  "note": ""
+}
