@@ -10,36 +10,52 @@
 
 需要 Python 3.10+。
 
+### 从 PyPI 安装（推荐）
+
 ```powershell
-cd D:\工作区\offerradar
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install jobsearchradar
-$env:JOBRADAR_HOME = "D:\工作区\offerradar\data"
-.venv\Scripts\jobradar.exe update --no-index      # 下载岗位主库 + 招聘日历（约 454 MB）
-.venv\Scripts\python.exe -m pip install -e .
+pip install offerradar
 ```
 
-> JD 全文库（`jd_text.db`，约 600 MB）是可选的：`jobradar update` 成功时会一并下载；如果连不上 github.com，可以用仓库自带的备用下载脚本经 GitHub API 获取：
+会同时装上底座 `jobsearchradar`（提供 `jobradar` 命令）。首次使用先下载岗位数据（约 1 GB，含 JD 原文库）：
+
+```powershell
+$env:JOBRADAR_HOME = "$HOME\.offerradar\data"
+jobradar update --no-index
+```
+
+> `jobradar update` 成功时会一并下载 JD 原文库（`jd_text.db`，约 600 MB）。如果连不上 github.com，可以用仓库自带的备用下载脚本经 GitHub API 获取：
 >
 > ```powershell
-> .venv\Scripts\python.exe scripts\fetch_jd_text.py --home data
+> python scripts\fetch_jd_text.py --home "$HOME\.offerradar\data"
 > ```
 >
 > 下载后 `scan` 会把 JD 正文一起纳入技能匹配（理由里显示「JD 提到：…」）。JD 里的技能词权重低于标题命中，命中后仍建议打开原链接核对 JD。
 
+### 从源码安装（想改代码 / 用仓库里的 .cmd 脚本时）
+
+```powershell
+git clone https://github.com/yin37/offerradar.git
+cd offerradar
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -e .
+$env:JOBRADAR_HOME = "$PWD\data"
+.venv\Scripts\jobradar.exe update --no-index
+```
+
+> `or.cmd`、`start-panel.cmd`、`daily.cmd`、`update-data.cmd`、`scripts\fetch_jd_text.py` 只随仓库提供，不包含在 PyPI 分发包里。
+
 ## 快速开始
 
 ```powershell
-$env:OFFERRADAR_HOME = "D:\工作区\offerradar"
-.venv\Scripts\offerradar.exe init
-# 编辑 profile.json：姓名、学校、专业、城市、技能、届次
-.venv\Scripts\offerradar.exe scan --fresh --limit 200
-.venv\Scripts\offerradar.exe list --min-score 55
-.venv\Scripts\offerradar.exe show <job_id>
-.venv\Scripts\offerradar.exe remind --days 14 --ics deadlines.ics
-.venv\Scripts\offerradar.exe apply --top 5 --min-score 55                    # 预演，不真投
-.venv\Scripts\offerradar.exe apply --top 5 --min-score 55 --channel browser --yes
-.venv\Scripts\offerradar.exe web --port 8765                                # 本地面板
+offerradar init
+# 编辑 profile.json：姓名、学校、专业、城市、技能、届次（默认在 ~/.offerradar/profile.json，可用 OFFERRADAR_HOME 改）
+offerradar scan --fresh --limit 200
+offerradar list --min-score 55
+offerradar show <job_id>
+offerradar remind --days 14 --ics deadlines.ics
+offerradar apply --top 5 --min-score 55                    # 预演，不真投
+offerradar apply --top 5 --min-score 55 --channel browser --yes
+offerradar web --port 8765                                # 本地面板
 ```
 
 ## 筛选

@@ -3,14 +3,29 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import sqlite3
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any, Dict, Iterable, List
 
 
 class JobRadarError(RuntimeError):
     pass
+
+
+def _default_exe() -> str:
+    """找到 jobradar CLI：PATH 里优先，其次找 offerradar 同目录（同一个 venv 的 Scripts）。"""
+    found = shutil.which("jobradar")
+    if found:
+        return found
+    exe_dir = Path(sys.executable).resolve().parent
+    for name in ("jobradar.exe", "jobradar"):
+        cand = exe_dir / name
+        if cand.is_file():
+            return str(cand)
+    return "jobradar"
 
 
 APPEND_FLAGS = {
@@ -41,7 +56,7 @@ def _to_args(kw: Dict[str, Any]) -> List[str]:
 
 class JobRadar:
     def __init__(self, exe: str = "jobradar", data_home: str = "") -> None:
-        self.exe = exe
+        self.exe = _default_exe() if exe in ("", "jobradar") else exe
         self.data_home = data_home
 
     def _run(self, args: Iterable[str], timeout: int = 300) -> Dict[str, Any]:

@@ -11,6 +11,7 @@ requires-python = ">=3.10"
 license = "MIT"
 authors = [{ name = "yin37" }]
 keywords = ["jobs", "internship", "campus-recruiting", "jobradar", "cli"]
+dependencies = ["jobsearchradar>=4.1.0"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Operating System :: OS Independent",
@@ -18,6 +19,10 @@ classifiers = [
 
 [project.scripts]
 offerradar = "offerradar.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yin37/offerradar"
+"Bug Tracker" = "https://github.com/yin37/offerradar/issues"
 
 [tool.setuptools.packages.find]
 include = ["offerradar*"]
